@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  ::-webkit-scrollbar{width:0;height:0}
+  [data-theme="dark"]{
+    --backdrop:radial-gradient(120% 90% at 50% 0%,#16211F 0%,#0A0E10 55%,#06080A 100%);
+    --bg:#0B1013;--bg2:#0E1417;--surface:#141B1E;--surface2:#1A2327;
+    --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);
+    --text:#EEF2F0;--dim:#90A09B;--faint:#5E706B;
+    --accent:#54A795;--accent-d:#3C8576;--accent-soft:rgba(84,167,149,.14);
+    --track:rgba(255,255,255,.08);--ink:#07110E;
+    --shadow:0 50px 110px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.04);
+  }
+  [data-theme="light"]{
+    --backdrop:radial-gradient(120% 90% at 50% 0%,#FBFCFA 0%,#EBEEE9 55%,#DCE1DB 100%);
+    --bg:#F4F6F2;--bg2:#FFFFFF;--surface:#FFFFFF;--surface2:#F1F4F0;
+    --line:rgba(17,33,29,.10);--line2:rgba(17,33,29,.06);
+    --text:#10211D;--dim:#5A6B66;--faint:#94A39E;
+    --accent:#2E7A6C;--accent-d:#23604F;--accent-soft:rgba(46,122,108,.10);
+    --track:rgba(17,33,29,.09);--ink:#FFFFFF;
+    --shadow:0 50px 110px -45px rgba(20,45,40,.40),0 0 0 1px rgba(17,33,29,.05);
+  }
+  @keyframes scIn{from{transform:translateY(12px)}to{transform:none}}
+  @keyframes upFade{from{transform:translateY(16px)}to{transform:none}}
+  @keyframes sweepDown{0%{top:3%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:97%;opacity:0}}
+  @keyframes twinkle{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+  @keyframes softPulse{0%,100%{opacity:.4}50%{opacity:1}}
+  @keyframes ringDraw{from{stroke-dashoffset:var(--circ)}to{stroke-dashoffset:var(--off)}}
+  @keyframes contour{0%,100%{transform:translate(-50%,-50%) scale(.9);opacity:.25}50%{transform:translate(-50%,-50%) scale(1.05);opacity:.7}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+</helmet>
+<div data-theme="{{ theme }}" style="{{ rootStyle }}">
+
+  <div style="display:flex;align-items:center;gap:8px;width:390px;max-width:100%">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase">Newgate · Prototype</div>
+    <div style="flex:1"></div>
+    <button onClick="{{ restart }}" style="display:flex;align-items:center;gap:6px;padding:7px 12px;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--dim);font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;cursor:pointer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+      Restart
+    </button>
+    <button onClick="{{ toggleTheme }}" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--dim);cursor:pointer">
+      <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </sc-if>
+      <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      </sc-if>
+    </button>
+  </div>
+
+  <div style="position:relative;width:390px;max-width:100%;height:828px;max-height:84vh;background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 26px 8px;flex-shrink:0">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:var(--text)">9:41</div>
+      <div style="display:flex;align-items:center;gap:6px;color:var(--text)">
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.3" y="4.5" width="3" height="6.5" rx="1"></rect><rect x="8.6" y="2" width="3" height="9" rx="1"></rect><rect x="12.9" y="0" width="3" height="11" rx="1" opacity="0.4"></rect></svg>
+        <svg width="22" height="11" viewBox="0 0 24 12" fill="none"><rect x="0.5" y="0.5" width="20" height="11" rx="3" stroke="currentColor" opacity="0.5"></rect><rect x="2" y="2" width="15" height="8" rx="1.5" fill="currentColor"></rect><rect x="21.5" y="3.5" width="2" height="5" rx="1" fill="currentColor" opacity="0.5"></rect></svg>
+      </div>
+    </div>
+
+    <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:10px;padding:4px 22px 12px;flex-shrink:0">
+        <div style="display:flex;align-items:center">
+          <button onClick="{{ goBack }}" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:-8px;background:transparent;border:none;color:var(--text);cursor:pointer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+          <div style="flex:1;text-align:center;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--text)">{{ title }}</div>
+          <div style="width:36px"></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px">
+          <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><span style="{{ d.style }}"></span></sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="position:relative;flex:1;overflow:hidden">
+
+      <!-- ONBOARDING -->
+      <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 30px 30px;overflow-y:auto">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:30px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:14px;animation:upFade .7s ease both">
+              <div style="width:96px;height:96px;border-radius:50%;background:linear-gradient(150deg,var(--accent) 0%,var(--accent-d) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 18px 40px -14px var(--accent-d)">
+                <div style="font-size:9px;letter-spacing:.32em;color:rgba(255,255,255,.92);font-weight:600;margin-bottom:1px">NEWGATE</div>
+                <div style="font-size:42px;line-height:.8;font-weight:700;color:#fff;letter-spacing:-.04em">ng</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px;animation:upFade .7s ease .12s both">
+              <div style="font-size:11px;letter-spacing:.34em;color:var(--accent);font-weight:600">ELITE SKIN INTELLIGENCE</div>
+              <h1 style="margin:0;font-size:33px;line-height:1.08;font-weight:700;letter-spacing:-.02em;color:var(--text);text-wrap:balance">Your face, measured<br>to the millimeter.</h1>
+              <p style="margin:0;font-size:15px;line-height:1.55;color:var(--dim);max-width:300px;text-wrap:pretty">LiDAR-grade topographic analysis and a bespoke routine — engineered from your own biometric scan.</p>
+            </div>
+            <div style="display:flex;gap:10px;animation:upFade .7s ease .24s both">
+              <div style="display:flex;align-items:center;gap:7px;padding:8px 13px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:500;color:var(--dim)"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent)"></span>Surface scan</div>
+              <div style="display:flex;align-items:center;gap:7px;padding:8px 13px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:500;color:var(--dim)"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent)"></span>LiDAR depth</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;animation:upFade .7s ease .36s both">
+            <button onClick="{{ begin }}" style="width:100%;padding:17px;background:var(--accent);border:none;border-radius:18px;color:var(--ink);font-family:'Hanken Grotesk',sans-serif;font-size:16px;font-weight:700;letter-spacing:.01em;cursor:pointer">Begin analysis</button>
+            <div style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:var(--faint)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              Your raw 3D mesh never leaves this device.
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SCAN SELECT -->
+      <sc-if value="{{ isSelect }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:18px;padding:14px 24px 26px;overflow-y:auto;animation:scIn .5s ease both">
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="font-size:11px;letter-spacing:.26em;color:var(--accent);font-weight:600">STEP 01 · CAPTURE</div>
+            <h2 style="margin:0;font-size:25px;font-weight:700;letter-spacing:-.01em;color:var(--text)">Choose your scan</h2>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:var(--dim)">Two complementary methods. Run either — or both for a full clinical picture.</p>
+          </div>
+
+          <button onClick="{{ chooseFront }}" style="text-align:left;display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:22px;cursor:pointer;color:var(--text);animation:upFade .5s ease .05s both">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="width:48px;height:48px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="15" rx="3"></rect><circle cx="12" cy="12.5" r="4"></circle><path d="M8 5l1.5-2h5L16 5"></path></svg>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <div style="font-size:17px;font-weight:600">Front camera scan</div>
+                <div style="font-size:12.5px;color:var(--dim)">Surface: tone, pores, texture & blemishes</div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--faint)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </div>
+            <div style="display:flex;gap:8px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;padding:4px 9px;border-radius:7px;background:var(--surface2);color:var(--dim)">2D · 30 SEC</span></div>
+          </button>
+
+          <button onClick="{{ chooseLidar }}" style="text-align:left;display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:22px;cursor:pointer;color:var(--text);animation:upFade .5s ease .12s both" style-hover="border-color:var(--accent)">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="width:48px;height:48px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"></circle><circle cx="12" cy="12" r="6.5" opacity="0.55"></circle><circle cx="12" cy="12" r="10.5" opacity="0.3"></circle></svg>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <div style="display:flex;align-items:center;gap:8px"><span style="font-size:17px;font-weight:600">LiDAR depth scan</span><span style="font-size:9px;letter-spacing:.12em;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--accent);color:var(--ink)">PRO</span></div>
+                <div style="font-size:12.5px;color:var(--dim)">Topography: fine-line depth, hollowing & laxity</div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--faint)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </div>
+            <div style="display:flex;gap:8px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;padding:4px 9px;border-radius:7px;background:var(--surface2);color:var(--dim)">3D · MILLIMETER PRECISION</span></div>
+          </button>
+
+          <button onClick="{{ chooseUpload }}" style="text-align:left;display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:22px;cursor:pointer;color:var(--text);animation:upFade .5s ease .19s both" style-hover="border-color:var(--accent)">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="width:48px;height:48px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><circle cx="9" cy="9" r="1.6"></circle></svg>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <div style="font-size:17px;font-weight:600">Upload a photo</div>
+                <div style="font-size:12.5px;color:var(--dim)">Analyze an existing portrait from your library</div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--faint)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </div>
+            <div style="display:flex;gap:8px"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;padding:4px 9px;border-radius:7px;background:var(--surface2);color:var(--dim)">2D · FROM LIBRARY</span></div>
+          </button>
+
+          <div style="flex:1"></div>
+          <div style="display:flex;align-items:flex-start;gap:9px;padding:14px;border:1px dashed var(--line);border-radius:14px;font-size:12px;line-height:1.5;color:var(--faint)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            End-to-end encrypted. Only anonymized metrics reach the recommendation engine — never your face.
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SCANNING -->
+      <sc-if value="{{ isScanning }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:20px;padding:16px 24px 26px;animation:scIn .5s ease both">
+          <div style="position:relative;width:100%;flex:1;border-radius:26px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)">
+            <sc-if value="{{ isUpload }}" hint-placeholder-val="{{ false }}">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="ngPortrait" placeholder="Tap to upload a photo" shape="rect" hint-size="100%,100%" style="position:absolute;inset:0;width:100%;height:100%"></x-import>
+              <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,transparent 40%,rgba(0,0,0,.45));pointer-events:none"></div>
+            </sc-if>
+
+            <!-- corner brackets -->
+            <div style="position:absolute;top:18px;left:18px;width:26px;height:26px;border-top:2px solid var(--accent);border-left:2px solid var(--accent);border-radius:6px 0 0 0;pointer-events:none"></div>
+            <div style="position:absolute;top:18px;right:18px;width:26px;height:26px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);border-radius:0 6px 0 0;pointer-events:none"></div>
+            <div style="position:absolute;bottom:18px;left:18px;width:26px;height:26px;border-bottom:2px solid var(--accent);border-left:2px solid var(--accent);border-radius:0 0 0 6px;pointer-events:none"></div>
+            <div style="position:absolute;bottom:18px;right:18px;width:26px;height:26px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent);border-radius:0 0 6px 0;pointer-events:none"></div>
+
+            <!-- SURFACE treatment (front camera + uploaded photo) -->
+            <sc-if value="{{ showSurface }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;left:6%;right:6%;height:60px;top:3%;background:linear-gradient(180deg,transparent,var(--accent-soft));border-bottom:2px solid var(--accent);box-shadow:0 0 22px var(--accent);animation:sweepDown 2.6s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none"></div>
+              <sc-for list="{{ frontMarkers }}" as="f" hint-placeholder-count="4">
+                <div style="{{ f.style }}">
+                  <div style="width:22px;height:22px;border:1.5px solid var(--accent);border-radius:5px;display:flex;align-items:center;justify-content:center"><div style="width:4px;height:4px;background:var(--accent);border-radius:50%"></div></div>
+                </div>
+              </sc-for>
+            </sc-if>
+
+            <!-- LIDAR treatment -->
+            <sc-if value="{{ isLidar }}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{ lidarDots }}" as="p" hint-placeholder-count="40"><div style="{{ p.style }}"></div></sc-for>
+              <div style="position:absolute;left:50%;top:46%;width:170px;height:210px;border:1px solid var(--accent);border-radius:50%;animation:contour 3s ease-in-out infinite;pointer-events:none"></div>
+              <div style="position:absolute;left:50%;top:46%;width:120px;height:150px;border:1px solid var(--accent);border-radius:50%;animation:contour 3s ease-in-out .5s infinite;pointer-events:none"></div>
+              <div style="position:absolute;left:6%;right:6%;height:2px;top:3%;background:var(--accent);box-shadow:0 0 18px var(--accent);opacity:.7;animation:sweepDown 2.4s linear infinite;pointer-events:none"></div>
+            </sc-if>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:13px">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:9px">
+                <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1s ease-in-out infinite"></span>
+                <span style="font-size:13.5px;color:var(--dim)">{{ scanStatus }}</span>
+              </div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:500;line-height:1;color:var(--text)">{{ pctStr }}</div>
+            </div>
+            <div style="width:100%;height:4px;border-radius:2px;background:var(--track);overflow:hidden"><div style="{{ barStyle }}"></div></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- MESH -->
+      <sc-if value="{{ isMesh }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;animation:scIn .5s ease both">
+          <div style="position:absolute;inset:0">{{ meshEl }}</div>
+          <div style="position:absolute;top:16px;left:0;right:0;display:flex;justify-content:center;pointer-events:none">
+            <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--dim)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              Drag to rotate · tap a marker
+            </div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:14px;padding:24px;background:linear-gradient(0deg,var(--bg) 30%,transparent)">
+            <sc-if value="{{ hasHotspot }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;animation:upFade .35s ease both">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <span style="font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:600;text-transform:uppercase">{{ hotspot.label }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--text)">{{ hotspot.value }}</span>
+                </div>
+                <p style="margin:0;font-size:13px;line-height:1.45;color:var(--dim)">{{ hotspot.note }}</p>
+              </div>
+            </sc-if>
+            <button onClick="{{ toResults }}" style="width:100%;padding:16px;background:var(--accent);border:none;border-radius:16px;color:var(--ink);font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer">View full report</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- RESULTS -->
+      <sc-if value="{{ isResults }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;padding:16px 22px 26px;overflow-y:auto;animation:scIn .5s ease both">
+          <div style="position:relative;display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:22px;background:linear-gradient(140deg,var(--accent-d),var(--accent));overflow:hidden">
+            <div style="display:flex;flex-direction:column;gap:3px;flex-shrink:0">
+              <div style="font-size:10px;letter-spacing:.24em;color:rgba(255,255,255,.85);font-weight:600">SKIN AGE</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:54px;line-height:.85;font-weight:600;color:#fff">{{ skinAge }}</div>
+              <div style="font-size:11.5px;color:rgba(255,255,255,.82)">Chronological · {{ userAge }}</div>
+            </div>
+            <div style="flex:1"></div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex-shrink:0">
+              <div style="padding:7px 12px;background:rgba(255,255,255,.2);border-radius:999px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap">{{ deltaLabel }}</div>
+              <div style="font-size:11px;line-height:1.4;color:rgba(255,255,255,.82);text-align:right;max-width:124px">Hydration & even tone are the main levers.</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="6">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;background:var(--surface);border:1px solid var(--line);border-radius:16px">
+                <div style="position:relative;width:62px;height:62px">
+                  <svg width="62" height="62" viewBox="0 0 64 64" style="transform:rotate(-90deg)">
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="var(--track)" stroke-width="4"></circle>
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{ m.circ }}" style="{{ m.ringStyle }}"></circle>
+                  </svg>
+                  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:500;color:var(--text)">{{ m.value }}</div>
+                </div>
+                <div style="font-size:12px;font-weight:600;color:var(--text)">{{ m.label }}</div>
+                <div style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)">{{ m.sub }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden">
+            <div style="padding:14px 18px;font-size:11px;letter-spacing:.2em;color:var(--faint);font-weight:600;border-bottom:1px solid var(--line2)">CLINICAL MEASUREMENTS</div>
+            <sc-for list="{{ clinical }}" as="c" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line2)">
+                <span style="font-size:13.5px;color:var(--dim)">{{ c.k }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text)">{{ c.v }} <span style="color:var(--faint);font-size:11px">{{ c.u }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+
+          <button onClick="{{ toExpert }}" style="width:100%;padding:16px;background:var(--accent);border:none;border-radius:16px;color:var(--ink);font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer">See my routine</button>
+        </div>
+      </sc-if>
+
+      <!-- EXPERT -->
+      <sc-if value="{{ isExpert }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;padding:16px 22px 26px;overflow-y:auto;animation:scIn .5s ease both">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="font-size:11px;letter-spacing:.26em;color:var(--accent);font-weight:600">VIRTUAL SKINCARE EXPERT</div>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:var(--dim)">A two-step regimen built strictly from your scan. Every product earns its place.</p>
+          </div>
+
+          <div style="display:flex;gap:10px">
+            <button onClick="{{ setAM }}" style="{{ amTabStyle }}">AM</button>
+            <button onClick="{{ setPM }}" style="{{ pmTabStyle }}">PM</button>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ routineSteps }}" as="step" hint-placeholder-count="4">
+              <div style="display:flex;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;animation:upFade .4s ease both">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);font-weight:500;padding-top:1px">{{ step.n }}</div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span style="font-size:15px;font-weight:600;color:var(--text)">{{ step.name }}</span>
+                    <sc-if value="{{ step.hasActive }}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)">{{ step.active }}</span></sc-if>
+                  </div>
+                  <p style="margin:0;font-size:13px;line-height:1.45;color:var(--dim)">{{ step.why }}</p>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="font-size:11px;letter-spacing:.2em;color:var(--faint);font-weight:600;margin-top:4px">WHY THESE ACTIVES</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ ingredients }}" as="i" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:5px;padding:16px;background:var(--surface2);border:1px solid var(--line2);border-radius:16px">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <span style="font-size:15px;font-weight:700;color:var(--text)">{{ i.name }}</span>
+                  <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)">{{ i.meta }}</span>
+                </div>
+                <p style="margin:0;font-size:13px;line-height:1.45;color:var(--dim)">{{ i.why }}</p>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;font-size:12px;color:var(--faint)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+            Recalculated after every scan.
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#0B1013"/><circle cx="50" cy="50" r="28" fill="#387F74"/><text x="50" y="60" font-family="sans-serif" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">ng</text></svg>
+  </template>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:760,&quot;height&quot;:940},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;userAge&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:31,&quot;min&quot;:18,&quot;max&quot;:80,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  state = { theme:null, screen:'onboarding', scanType:null, scanPct:0, hotspot:null, routine:'am' };
+
+  componentDidMount(){
+    this._drag = { active:false, lx:0, ly:0 };
+    this._rotX = 6; this._rotY = -24; this._userRotated = false;
+    const apply = () => { if (this._meshC) this._meshC.style.transform = `translate(-50%,-50%) rotateX(${this._rotX}deg) rotateY(${this._rotY}deg)`; };
+    this._applyMesh = apply;
+    const loop = () => {
+      if (this.state.screen === 'mesh' && this._meshC) {
+        if (!this._drag.active && !this._userRotated) this._rotY += 0.18;
+        apply();
+      }
+      this._raf = requestAnimationFrame(loop);
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount(){ cancelAnimationFrame(this._raf); clearInterval(this._scanT); clearTimeout(this._scanD); }
+
+  themeName(){ return this.state.theme || this.props.defaultTheme || 'dark'; }
+
+  go(screen){ if (screen !== 'scanning') clearInterval(this._scanT); this.setState({ screen, hotspot:null }); }
+  begin = () => this.go('scanSelect');
+  toResults = () => this.go('results');
+  toExpert = () => this.go('expert');
+  toggleTheme = () => this.setState({ theme: this.themeName()==='dark' ? 'light' : 'dark' });
+  setRoutine = (t) => () => this.setState({ routine:t });
+  restart = () => { clearInterval(this._scanT); clearTimeout(this._scanD); this._userRotated=false; this._rotX=6; this._rotY=-24; this.setState({ screen:'onboarding', scanType:null, scanPct:0, hotspot:null, routine:'am' }); };
+
+  chooseScan = (type) => () => {
+    this._userRotated = false; this._rotX = 6; this._rotY = -24;
+    clearInterval(this._scanT);
+    this.setState({ scanType:type, screen:'scanning', scanPct:0, hotspot:null });
+    this._scanT = setInterval(() => {
+      this.setState(s => {
+        let p = s.scanPct + (1.7 + Math.random()*2.0);
+        if (p >= 100) { p = 100; clearInterval(this._scanT); this._scanD = setTimeout(() => this.go('mesh'), 850); }
+        return { scanPct: p };
+      });
+    }, 70);
+  };
+
+  goBack = () => {
+    const map = { scanSelect:'onboarding', scanning:'scanSelect', mesh:'scanSelect', results:'mesh', expert:'results' };
+    if (this.state.screen === 'scanning') clearInterval(this._scanT);
+    this.go(map[this.state.screen] || 'onboarding');
+  };
+
+  meshDown = (e) => { this._drag = { active:true, lx:e.clientX, ly:e.clientY }; this._userRotated = true; try { e.target.setPointerCapture(e.pointerId); } catch(_){} };
+  meshMove = (e) => {
+    if (!this._drag.active) return;
+    const dx = e.clientX - this._drag.lx, dy = e.clientY - this._drag.ly;
+    this._drag.lx = e.clientX; this._drag.ly = e.clientY;
+    this._rotY += dx*0.4; this._rotX = Math.max(-55, Math.min(55, this._rotX - dy*0.4));
+    if (this._applyMesh) this._applyMesh();
+  };
+  meshUp = () => { this._drag.active = false; };
+
+  buildDots(){
+    if (this._dotEls) return;
+    const LAT=15, LON=22, rx=104, ry=130, rz=92, els=[];
+    for (let i=0;i<LAT;i++){
+      const theta = Math.PI * (i/(LAT-1));
+      for (let j=0;j<LON;j++){
+        const phi = 2*Math.PI*(j/LON);
+        const x = rx*Math.sin(theta)*Math.cos(phi);
+        const y = -ry*Math.cos(theta);
+        const z = rz*Math.sin(theta)*Math.sin(phi);
+        const front = (z+rz)/(2*rz);
+        els.push(React.createElement('div',{ key:i+'-'+j, style:{ position:'absolute', left:'50%', top:'50%', width:'3px', height:'3px', marginLeft:'-1.5px', marginTop:'-1.5px', borderRadius:'50%', background:'var(--accent)', opacity:0.22+front*0.62, transform:`translate3d(${x}px,${y}px,${z}px)` } }));
+      }
+    }
+    this._dotEls = els;
+  }
+
+  meshEl(){
+    this.buildDots();
+    const s = this.state;
+    const hotspots = [
+      { key:'hydration', label:'Hydration', value:'72 / 100', note:'Mild dehydration measured across the cheek zone.', x:-58, y:26, z:72 },
+      { key:'finelines', label:'Fine lines', value:'0.12 mm', note:'Shallow expression lines at the outer eye.', x:52, y:-26, z:70 },
+      { key:'texture', label:'Texture', value:'84 / 100', note:'Smooth surface, minor congestion on the T-zone.', x:0, y:-80, z:60 },
+    ];
+    const hs = hotspots.map(h => React.createElement('div', {
+      key:h.key, onClick: () => this.setState({ hotspot:h }),
+      style:{ position:'absolute', left:'50%', top:'50%', transform:`translate3d(${h.x}px,${h.y}px,${h.z}px) translate(-50%,-50%)`, cursor:'pointer' }
+    },
+      React.createElement('div',{ style:{ width:'20px', height:'20px', borderRadius:'50%', border:'1.5px solid var(--accent)', boxShadow:'0 0 0 5px var(--accent-soft)', animation:'softPulse 2s ease-in-out infinite', display:'flex', alignItems:'center', justifyContent:'center' } },
+        React.createElement('div',{ style:{ width:'5px', height:'5px', borderRadius:'50%', background:'var(--accent)' } }))
+    ));
+    const rx = this._rotX ?? 6, ry = this._rotY ?? -24;
+    const container = React.createElement('div', { ref:(el)=>{ this._meshC = el; }, style:{ position:'absolute', left:'50%', top:'50%', transformStyle:'preserve-3d', transform:`translate(-50%,-50%) rotateX(${rx}deg) rotateY(${ry}deg)` } }, [...this._dotEls, ...hs]);
+    return React.createElement('div', { onPointerDown:this.meshDown, onPointerMove:this.meshMove, onPointerUp:this.meshUp, onPointerLeave:this.meshUp, style:{ position:'absolute', inset:0, perspective:'780px', cursor:'grab', touchAction:'none' } }, container);
+  }
+
+  renderVals(){
+    const s = this.state, theme = this.themeName(), isDark = theme==='dark';
+    const accent = this.props.accent || null;
+    const userAge = this.props.userAge || 31, skinAge = 27, delta = userAge - skinAge;
+    const deltaLabel = delta>0 ? delta+' yrs younger' : (delta<0 ? (-delta)+' yrs older' : 'on par');
+
+    const order = ['scanSelect','scanning','mesh','results','expert'];
+    const di = order.indexOf(s.screen);
+    const dots = order.map((o,i) => ({ style:{ width: i===di?'18px':'6px', height:'6px', borderRadius:'3px', background: i===di?'var(--accent)':'var(--track)', transition:'all .4s ease' } }));
+    const scanTitle = s.scanType==='lidar' ? 'LiDAR Depth Scan' : (s.scanType==='upload' ? 'Photo Analysis' : 'Front Camera Scan');
+    const titles = { scanSelect:'New Analysis', scanning: scanTitle, mesh:'3D Reconstruction', results:'Skin Report', expert:'Your Routine' };
+
+    const C = 2*Math.PI*26;
+    const mk = (label,value,sub) => ({ label, value, sub, circ:C, ringStyle:{ strokeDashoffset:(C*(1-value/100))+'px', transition:'stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)' } });
+    const metrics = [ mk('Hydration',72,'Cheek'), mk('Texture',84,'T-zone'), mk('Firmness',79,'Jaw'), mk('Even tone',68,'Full'), mk('Under-eye',61,'Orbital'), mk('Clarity',76,'Pores') ];
+    const clinical = [ {k:'Fine-line depth',v:'0.12',u:'mm'}, {k:'Under-eye volume',v:'1.8',u:'mm\u00B3'}, {k:'Skin laxity',v:'6',u:'%'}, {k:'Surface hydration',v:'38',u:'g/m\u00B2h'}, {k:'Pigment variance',v:'\u039412',u:'\u0394E'} ];
+
+    const pct = Math.round(s.scanPct);
+    const pctStr = pct + '%';
+    const barStyle = { width: pct+'%', height:'100%', background:'var(--accent)', borderRadius:'2px', transition:'width .12s linear' };
+    const frontStatus = ['Detecting facial landmarks','Analyzing surface tone','Mapping texture & pores','Scoring blemish density','Finalizing surface model'];
+    const lidarStatus = ['Initializing depth sensor','Capturing point cloud','Measuring fine-line depth','Calculating under-eye volume','Assessing skin laxity','Reconstructing 3D mesh'];
+    const list = s.scanType==='lidar' ? lidarStatus : frontStatus;
+    const scanStatus = list[Math.min(list.length-1, Math.floor(s.scanPct/(100/list.length)))];
+
+    if (!this._lidarDots){
+      const pts = [];
+      for (let r=0;r<11;r++) for (let c=0;c<9;c++){
+        const x = 20 + c*(60/8), y = 12 + r*(76/10);
+        const nx = (x-50)/30, ny = (y-50)/40;
+        if (nx*nx+ny*ny <= 1.0){
+          pts.push({ style:{ position:'absolute', left:x+'%', top:y+'%', width:'4px', height:'4px', marginLeft:'-2px', marginTop:'-2px', borderRadius:'50%', background:'var(--accent)', boxShadow:'0 0 6px var(--accent)', animation:`twinkle 2.4s ease-in-out ${(Math.random()*2).toFixed(2)}s infinite`, pointerEvents:'none' } });
+        }
+      }
+      this._lidarDots = pts;
+    }
+    const frontMarkers = [ {label:'TONE',x:32,y:40},{label:'PORE',x:66,y:48},{label:'TEXTURE',x:46,y:64},{label:'LINE',x:60,y:30} ].map((m,i) => ({ label:m.label, style:{ position:'absolute', left:m.x+'%', top:m.y+'%', transform:'translate(-50%,-50%)', animation:`softPulse 1.8s ease-in-out ${(i*0.4).toFixed(2)}s infinite`, pointerEvents:'none' } }));
+
+    const am = [
+      { n:'01', name:'Gentle Gel Cleanser', hasActive:false, active:'', why:'Lifts overnight sebum without stripping the barrier.' },
+      { n:'02', name:'Niacinamide Serum', hasActive:true, active:'Niacinamide 10%', why:'Targets the uneven tone and visible pores flagged on your cheeks.' },
+      { n:'03', name:'Vitamin C Brightening', hasActive:true, active:'L-Ascorbic 15%', why:'Lifts the dullness measured across the mid-face.' },
+      { n:'04', name:'Mineral Fluid SPF 50', hasActive:false, active:'', why:'Halts the photoaging pushing your skin age upward.' },
+    ];
+    const pm = [
+      { n:'01', name:'Balancing Oil Cleanse', hasActive:false, active:'', why:'Double-cleanse to clear the day without disruption.' },
+      { n:'02', name:'Retinol Renewal', hasActive:true, active:'Retinol 0.3%', why:'Addresses the 0.12 mm fine-line depth detected around the eyes.' },
+      { n:'03', name:'Peptide Repair Cream', hasActive:true, active:'Matrixyl 3000', why:'Supports the firmness score and 6% laxity reading.' },
+    ];
+    const routineSteps = s.routine==='am' ? am : pm;
+    const tabBase = { flex:1, padding:'11px', borderRadius:'13px', fontFamily:"'Hanken Grotesk',sans-serif", fontSize:'13px', fontWeight:700, letterSpacing:'.18em', cursor:'pointer', transition:'all .3s ease' };
+    const tab = (on) => ({ ...tabBase, background: on?'var(--accent)':'transparent', color: on?'var(--ink)':'var(--dim)', border:'1px solid '+(on?'var(--accent)':'var(--line)') });
+
+    const ingredients = [
+      { name:'Niacinamide', meta:'Barrier \u00B7 Tone', why:'Regulates sebum and fades the pigment variance (\u0394E 12) recorded in your scan.' },
+      { name:'Retinol', meta:'Renewal \u00B7 Lines', why:'Accelerates turnover to soften measured fine-line depth over 12 weeks.' },
+      { name:'Peptides', meta:'Firmness', why:'Signal collagen synthesis to counter the early laxity detected at the jaw.' },
+    ];
+
+    const rootStyle = { minHeight:'100vh', width:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'flex-start', background:'var(--backdrop)', color:'var(--text)', fontFamily:"'Hanken Grotesk',system-ui,sans-serif", padding:'22px 14px 34px', gap:'14px', transition:'background .5s ease' };
+    if (accent) { rootStyle['--accent'] = accent; rootStyle['--accent-d'] = accent; }
+
+    return {
+      theme, isDark, isLight: !isDark, rootStyle,
+      showChrome: s.screen!=='onboarding', title: titles[s.screen]||'', dots,
+      isOnboarding: s.screen==='onboarding', isSelect: s.screen==='scanSelect', isScanning: s.screen==='scanning', isMesh: s.screen==='mesh', isResults: s.screen==='results', isExpert: s.screen==='expert',
+      isFront: s.scanType==='front', isLidar: s.scanType==='lidar', isUpload: s.scanType==='upload', showSurface: s.scanType==='front' || s.scanType==='upload',
+      begin:this.begin, chooseFront:this.chooseScan('front'), chooseLidar:this.chooseScan('lidar'), chooseUpload:this.chooseScan('upload'),
+      toResults:this.toResults, toExpert:this.toExpert, goBack:this.goBack, restart:this.restart, toggleTheme:this.toggleTheme,
+      pct, pctStr, barStyle, scanStatus, lidarDots:this._lidarDots, frontMarkers,
+      meshEl:this.meshEl(), hotspot:s.hotspot, hasHotspot: !!s.hotspot,
+      metrics, clinical, userAge, skinAge, deltaLabel,
+      routineSteps, amTabStyle:tab(s.routine==='am'), pmTabStyle:tab(s.routine==='pm'), setAM:this.setRoutine('am'), setPM:this.setRoutine('pm'), ingredients,
+    };
+  }
+}
+</script>
+</body>
+</html>
