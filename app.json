@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Newgate",
+    "slug": "newgate-skin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "newgate",
+    "userInterfaceStyle": "dark",
+    "platforms": ["ios"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.newgate.skin",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Newgate uses the front camera to perform your facial skin analysis. Imagery is processed for cosmetic analysis only."
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Newgate uses the front camera to perform your facial skin analysis. Imagery is processed for cosmetic analysis only."
+        }
+      ]
+    ]
+  }
+}

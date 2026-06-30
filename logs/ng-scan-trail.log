@@ -1,0 +1,14 @@
+ LOG  [NG-SCAN] module loaded {"useMock":false,"skipCamera":false,"showCamera":true,"apiKeyPresent":true}
+ LOG  [NG-SCAN] permission state {"status":"unknown","granted":false,"canAskAgain":null}
+ LOG  [NG-SCAN] permission state {"status":"undetermined","granted":false,"canAskAgain":true}
+ LOG  [NG-SCAN] requesting camera permission
+ LOG  [NG-SCAN] module loaded {"useMock":false,"skipCamera":false,"showCamera":true,"apiKeyPresent":true}
+ LOG  [NG-SCAN] permission state {"status":"undetermined","granted":false,"canAskAgain":true}
+ LOG  [NG-SCAN] requesting camera permission
+ LOG  [NG-SCAN] permission state {"status":"undetermined","granted":false,"canAskAgain":true}
+ LOG  [NG-SCAN] requesting camera permission
+ LOG  [NG-SCAN] module loaded {"useMock":false,"skipCamera":false,"showCamera":true,"apiKeyPresent":true}
+ LOG  [NG-SCAN] permission state {"status":"undetermined","granted":false,"canAskAgain":true}
+ LOG  [NG-SCAN] requesting camera permission
+ LOG  [NG-SCAN] permission state {"status":"undetermined","granted":false,"canAskAgain":true}
+ LOG  [NG-SCAN] requesting camera permission

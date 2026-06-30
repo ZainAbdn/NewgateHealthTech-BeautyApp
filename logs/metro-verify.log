@@ -1,0 +1,42 @@
+env: load .env
+env: export EXPO_PUBLIC_IVY_API_KEY EXPO_PUBLIC_USE_MOCK_SCAN EXPO_PUBLIC_SKIP_CAMERA
+Starting project at /Users/Zain2/Desktop/NewgateHealthTech
+Starting Metro Bundler
+warning: Bundler cache is empty, rebuilding (this may take a minute)
+The following packages should be updated for best compatibility with the installed expo version:
+  react-native-worklets@0.10.0 - expected version: 0.5.1
+Your project may not work correctly until you install the expected versions of the packages.
+Waiting on http://localhost:8081
+Logs for your project will appear below.
+iOS node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS node_modules/expo-router/entry.js ▓▓░░░░░░░░░░░░░░ 16.0% (101/290)
+iOS node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓░░░░░░░░ 51.6% (448/648)
+iOS node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 76.5% (815/941)
+iOS node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 96.5% (1184/1213)
+iOS Bundled 14815ms node_modules/expo-router/entry.js (1245 modules)
+ LOG  [NG-SCAN] module loaded {"useMock":true,"skipCamera":true,"apiKeyPresent":true}
+ WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/th3rdwave/react-native-safe-area-context
+ LOG  [NG-SCAN] cameraReady fallback
+ LOG  [NG-SCAN] scan animation starting {"attempt":0}
+ LOG  [NG-SCAN] phase 3 — analysis started {"useMock":true,"showCamera":false}
+ LOG  [NG-SCAN] mock mode — bundled response
+ LOG  [NG-SCAN] navigating to /report
+ LOG  [NG-SCAN] module loaded {"useMock":true,"skipCamera":true,"apiKeyPresent":true}
+ LOG  [NG-SCAN] module loaded {"useMock":true,"skipCamera":true,"apiKeyPresent":true}
+ LOG  [NG-SCAN] cameraReady fallback
+ LOG  [NG-SCAN] scan animation starting {"attempt":0}
+ LOG  [NG-SCAN] phase 3 — analysis started {"useMock":true,"showCamera":false}
+ LOG  [NG-SCAN] mock mode — bundled response
+ LOG  [NG-SCAN] navigating to /report
+ LOG  [NG-SCAN] module loaded {"useMock":true,"skipCamera":true,"apiKeyPresent":true}
+ LOG  [NG-SCAN] module loaded {"useMock":true,"skipCamera":true,"apiKeyPresent":true}
+iOS node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 90ms node_modules/expo-router/entry.js (1 module)
+ LOG  [NG-SCAN] module loaded {"useMock":true,"skipCamera":true,"apiKeyPresent":true}
+ WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/th3rdwave/react-native-safe-area-context
+ LOG  [NG-SCAN] cameraReady fallback
+ LOG  [NG-SCAN] scan animation starting {"attempt":0}
+ LOG  [NG-SCAN] phase 3 — analysis started {"useMock":true,"showCamera":false}
+ LOG  [NG-SCAN] mock mode — bundled response
+ LOG  [NG-SCAN] navigating to /report
+ LOG  [NG-SCAN] module loaded {"useMock":false,"skipCamera":false,"apiKeyPresent":true}
