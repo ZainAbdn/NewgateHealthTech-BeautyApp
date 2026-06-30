@@ -188,10 +188,11 @@ export default function ScanScreen() {
     return () => clearTimeout(id);
   }, [permission, cameraReady, attempt]);
 
-  // ── Haptics on phase change ──
+  // ── Haptics on phase change (replaces any audio cues with tactile feedback) ──
   useEffect(() => {
     if (phase === prevPhase.current) return;
     prevPhase.current = phase;
+    if (phase === 1) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     if (phase === 2) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     if (phase === 3) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
   }, [phase]);
@@ -203,6 +204,8 @@ export default function ScanScreen() {
       let base64: string | undefined;
       if (SHOW_CAMERA) {
         log('capturing frame…');
+        // Rigid haptic replaces camera shutter sound — tactile "click" on capture
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid).catch(() => {});
         const photo = await cameraRef.current?.takePictureAsync({ base64: true, quality: 0.7, skipProcessing: true });
         base64 = photo?.base64 ?? undefined;
         log('frame captured', { ok: !!base64, base64Chars: base64?.length ?? 0 });
@@ -225,7 +228,7 @@ export default function ScanScreen() {
       finished.current = true;
       setScanDone(true);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-      log('navigating to /report');
+      log('navigating to /score');
       Animated.timing(progressAnim, { toValue: 1, duration: 450, easing: Easing.out(Easing.cubic), useNativeDriver: false })
         .start(() => router.replace({ pathname: '/score', params: { payload: JSON.stringify(response) } }));
     } catch (err: any) {

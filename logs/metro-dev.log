@@ -2,15 +2,13 @@ env: load .env
 env: export EXPO_PUBLIC_IVY_API_KEY EXPO_PUBLIC_USE_MOCK_SCAN EXPO_PUBLIC_SKIP_CAMERA
 Starting project at /Users/Zain2/Desktop/NewgateHealthTech
 Starting Metro Bundler
-warning: Bundler cache is empty, rebuilding (this may take a minute)
 The following packages should be updated for best compatibility with the installed expo version:
   react-native-worklets@0.10.0 - expected version: 0.5.1
 Your project may not work correctly until you install the expected versions of the packages.
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓░░░░░░ 63.2% (641/806)
-iOS Bundled 6691ms node_modules/expo-router/entry.js (1335 modules)
+iOS Bundled 539ms node_modules/expo-router/entry.js (1206 modules)
  LOG  [NG-SCAN] module loaded {"useMock":true,"skipCamera":false,"apiKeyPresent":true}
  WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/th3rdwave/react-native-safe-area-context
  LOG  [NG-SCAN] permission state {"status":"unknown","granted":false}
@@ -19,15 +17,6 @@ iOS Bundled 6691ms node_modules/expo-router/entry.js (1335 modules)
  LOG  [NG-SCAN] scan animation starting {"attempt":0}
  LOG  [NG-SCAN] phase 3 — analysis started {"useMock":true,"showCamera":true}
  LOG  [NG-SCAN] capturing frame…
- LOG  [NG-SCAN] frame captured {"ok":true,"base64Chars":422288}
- LOG  [NG-SCAN] mock mode — bundled response
- LOG  [NG-SCAN] navigating to /report
- LOG  [NG-SCAN] permission state {"status":"unknown","granted":false}
- LOG  [NG-SCAN] permission state {"status":"granted","granted":true}
- LOG  [NG-SCAN] onCameraReady
- LOG  [NG-SCAN] scan animation starting {"attempt":0}
- LOG  [NG-SCAN] phase 3 — analysis started {"useMock":true,"showCamera":true}
- LOG  [NG-SCAN] capturing frame…
- LOG  [NG-SCAN] frame captured {"ok":true,"base64Chars":422712}
+ LOG  [NG-SCAN] frame captured {"ok":true,"base64Chars":506920}
  LOG  [NG-SCAN] mock mode — bundled response
  LOG  [NG-SCAN] navigating to /report

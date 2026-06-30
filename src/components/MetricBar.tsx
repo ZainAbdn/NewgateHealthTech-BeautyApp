@@ -10,11 +10,20 @@ interface Props {
   label: string;
   score: number;          // 0-100
   delta?: number;         // optional +/- change
+  compact?: boolean;      // bar only (no label/score row)
 }
 
-export default function MetricBar({ label, score, delta }: Props) {
+export default function MetricBar({ label, score, delta, compact }: Props) {
   const { c } = useTheme();
   const color = band(score, c);
+
+  if (compact) {
+    return (
+      <View style={{ height: 5, borderRadius: 3, backgroundColor: c.surfaceAlt, overflow: 'hidden' }}>
+        <View style={{ height: '100%', width: `${Math.max(0, Math.min(100, score))}%`, borderRadius: 3, backgroundColor: color }} />
+      </View>
+    );
+  }
 
   return (
     <View style={{ paddingVertical: 11 }}>
